@@ -357,7 +357,8 @@ final class AppModelOnboardingTests: XCTestCase {
         let harness = try TestFixtures.appModel()
         defer { harness.cleanup() }
         let draft = await harness.model.newParkingDraft()
-        XCTAssertTrue(await harness.model.saveNew(draft: draft, replacingActive: false))
+        let saved = await harness.model.saveNew(draft: draft, replacingActive: false)
+        XCTAssertTrue(saved)
         let original = try XCTUnwrap(harness.model.activeSession)
         var unconfirmed = ParkingDraft.unconfirmedPlaceholder(currencyCode: "USD", failure: .denied)
         unconfirmed.note = "Should not land"
